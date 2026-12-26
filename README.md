@@ -6,3 +6,8 @@ Day 1 - Setup Complete
 -Installed Docker
 -Ran hello-world container
 Goal: Become a DevSecOps Engineer
+
+Day 2 - Linux Basics
+- Permissions rwx and chmod +x
+- Ran my first bash script
+-pwd ls cd mkdir touch cat cp mv rm
