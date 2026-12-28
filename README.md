@@ -13,3 +13,10 @@ Day 2 - Linux Basics
 -pwd ls cd mkdir touch cat cp mv rm
 Day 3: Docker nginx, ports, exec, logs, volumes
 Day 4: Dockerfile, build own image, tags v2
+Day 5: Trivy scan, nginx:alpine, 241MB to 1.2MB, 0 CRITICAL
+Day 6: Docker Compose web + Redis, service discovery
+Day 7: Secrets via .env and .gitignore, Redis NOAUTH test
+Day 8: Github Actions CI, auto docker build on push
+Day 9: Trivy in CI, pipeline fails on CRITICAL
+Day 10: README update
+![CI](https://github.com/AdriStrydom/devsecops-journey/actions/workflows/ci.yml/badge.svg)
