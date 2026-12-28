@@ -11,3 +11,4 @@ Day 2 - Linux Basics
 - Permissions rwx and chmod +x
 - Ran my first bash script
 -pwd ls cd mkdir touch cat cp mv rm
+Day 3: Docker nginx, ports, exec, logs, volumes
