@@ -5,3 +5,4 @@ services:
       - "8084:80"
   cache:
     image: redis:alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD}
