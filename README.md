@@ -22,3 +22,4 @@ Day 10: README update
 ![CI](https://github.com/AdriStrydom/devsecops-journey/actions/workflows/ci.yml/badge.svg)
 Day 11: Publish to GHCR, docker pull ghcr.io/adristrydom/devsecops-journey:latest
 Day 12: Non-root nginx (uidd 101), port 8080, HEALTHCHECK healthy
+Day 12: Non-root nginx (uid 101), port 8080, HEALTHCHECK healthy
