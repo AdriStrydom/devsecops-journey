@@ -1,5 +1,6 @@
 FROM nginxinc/nginx-unprivileged:alpine
-USER root/nRUN apk add --no-cache --upgrade brotli-libs
+USER root
+RUN apk add --no-cache --upgrade brotli-libs
 COPY site/index.html /usr/share/nginx/html/index.html
 EXPOSE 8080
 USER 101
