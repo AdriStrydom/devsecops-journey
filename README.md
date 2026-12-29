@@ -20,3 +20,4 @@ Day 8: Github Actions CI, auto docker build on push
 Day 9: Trivy in CI, pipeline fails on CRITICAL
 Day 10: README update
 ![CI](https://github.com/AdriStrydom/devsecops-journey/actions/workflows/ci.yml/badge.svg)
+Day 11: Publish to GHCR, docker pull ghcr.io/adristrydom/devsecops-journey:latest
