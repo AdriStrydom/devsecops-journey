@@ -15,9 +15,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build Docker image
-        run:  docker build -t adri-web:ci .
+        run: docker build -t adri-web:ci .
       - name: Trivy scan
         run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --severity CRITICAL --exit-code 1 adri-web:ci
+      - name: Generate SBOM with Syft
+        uses: anchore/sbom-action@v0
+        with:
+          image: adri-web:ci
+          format: spdx-json
+          output-file: sbom.spdx.json
+          upload-artifact: true
+          upload-artifact-retention: 30
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
