@@ -41,3 +41,5 @@ jobs:
         uses: sigstore/cosign-installer@v3
       - name: Sign image with Cosign
         run: cosign sign --yes ghcr.io/adristrydom/devsecops-journey:latest
+      - name: Attest SBOM with Cosign
+        run: cosign attest --yes --predicate sbom.spdx.json --type spdxjson ghcr.io/adristrydom/devsecops-journey:latest
