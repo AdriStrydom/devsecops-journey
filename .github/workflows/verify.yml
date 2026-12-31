@@ -1,0 +1,29 @@
+name: Verify image
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Image to verify
+        default: ghcr.io/adristrydom/devsecops-journey:latest
+permissions:
+  contents: read
+  packages: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{ inputs.image }}
+      IDENTITY: https://github.com/AdriStrydom/devsecops-journey/.github/workflows/ci.yml@refs/heads/main
+      ISSUER: https://token.actions.githubusercontent.com
+    steps:
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v4.1.4
+      - name: Verify signature
+        run: cosign verify --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER"  "$IMAGE" > /dev/null
+      - name: Verify SBOM attestation
+        run: cosign verify-attestation --type spdxjson --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" "$IMAGE" > /dev/null
+      - name: Verify provenance attestation
+        run: cosign verify-attestation --type slsaprovenance1 --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" "$IMAGE" > /dev/null
+      - name: Deploy
+        run: echo "All checks passed, deploying $IMAGE"
+
