@@ -23,3 +23,23 @@ Day 10: README update
 Day 11: Publish to GHCR, docker pull ghcr.io/adristrydom/devsecops-journey:latest
 Day 12: Non-root nginx (uidd 101), port 8080, HEALTHCHECK healthy
 Day 12: Non-root nginx (uid 101), port 8080, HEALTHCHECK healthy
+
+### Day 18 - Verification gate
+Built '.github/workflows/verify.yml'/ a seperate manual workflow
+('workflow_dispatch') that acts as a deploy gate. Did NOT edit 'ci.yml'.
+
+It takes an image as input (defaults to my signed GHCR image) and runs:
+1. 'cosign verify' - checks the image signature
+2. 'cosign verify-attestation --type spdxjson' - checks the SBOM attestation
+3. 'cosign verify-attestation --type slsaprovenance1' - checks provenance
+
+All three pin '--certificate-identity' to my CI workflow and '--certificate-oidc-issuer' to GitHub Actions, so only images signed by my pipeline pass. Output sent to '/dev/null', only pass/failmatters.
+
+The 'Deploy' step is just an 'echo' for now. It only runs if every check above it passes, because GitHub stops the job at the first failure.
+
+### Tested both ways
+
+- My signed image: all checks green, Deploy ran green
+- 'docker.io/library/nginx-latest' (unsigned): failed at Verify signature, Deploy never ran
+ 
+Lesson: signing is useless without verification. The gate is what turns a signature into actual protection.
