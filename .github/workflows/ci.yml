@@ -7,6 +7,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,3 +44,12 @@ jobs:
         run: cosign sign --yes ghcr.io/adristrydom/devsecops-journey:latest
       - name: Attest SBOM with Cosign
         run: cosign attest --yes --predicate sbom.spdx.json --type spdxjson ghcr.io/adristrydom/devsecops-journey:latest
+      - name: Get image digest
+        id: digest
+        run: echo "digest=$(docker inspect --format '{{index .RepoDigests O}}' ghcr.io/adristrydom/devsecops-journey:latest | cut -d@ -f2)" >> $GITHUB_OUTPUT
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ghcr.io/adristrydom/devsecops-journey
+          subject-digest: ${{ steps.digest.outputs.digest }}
+          push-to-registry: true
