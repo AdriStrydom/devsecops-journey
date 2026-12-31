@@ -46,7 +46,7 @@ jobs:
         run: cosign attest --yes --predicate sbom.spdx.json --type spdxjson ghcr.io/adristrydom/devsecops-journey:latest
       - name: Get image digest
         id: digest
-        run: echo "digest=$(docker inspect --format '{{index .RepoDigests O}}' ghcr.io/adristrydom/devsecops-journey:latest | cut -d@ -f2)" >> $GITHUB_OUTPUT
+        run: echo "digest=$(docker buildx imagetools inspect ghcr.io/adristrydom/devsecops-journey:latest --format '{{.Manifest.Digest}}')" >> $GITHUB_OUTPUT
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4
         with:
