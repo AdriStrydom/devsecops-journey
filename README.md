@@ -43,3 +43,15 @@ The 'Deploy' step is just an 'echo' for now. It only runs if every check above i
 - 'docker.io/library/nginx-latest' (unsigned): failed at Verify signature, Deploy never ran
  
 Lesson: signing is useless without verification. The gate is what turns a signature into actual protection.
+## Day 11:Pinning Github Actions to commit SHAs
+Tags like '@v4' are mutable: whoever controls the action repo can move the tag to different code, and my pipeline would run it with my permissions and signing identity. That is the same supply-chain risk this project signs images against, applied to my own CI.
+
+### What changed
+- Every 'uses:' in 'ci.yml' and 'verify.yml' now pins a full 40-character commit SHA, with the version kept as a comment, e.g. 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4'
+SHAs resolved from the source with 'git ls-remote --tags', preferring the peeled '^{}' commit for annotated tags, never copied by hand
+- 'sigstore/cosign-installer' a '@v3' in CI and '@v4.1.4' in Verify; both are now the same pinned 'v4.1.4', so signingand verifying use the identical tool
+- Added '.github/dependabot.yml' (github-actions, weekly) so pinned SHAs get update PRs instead of silently going stale
+
+### Verified
+- CI: completed / success on the pinned actions (build, scan, sign)
+- Verify image: completed / success against ':latest'
